@@ -59,7 +59,7 @@
           "raw", Uint8Array.from(raw, character => character.charCodeAt(0)),
           "AES-GCM", false, ["decrypt"]
         );
-        const response = await fetch("/letter.enc?edition=journey", { referrerPolicy: "no-referrer" });
+        const response = await fetch("/letter.enc?edition=celebration", { referrerPolicy: "no-referrer" });
         if (!response.ok) throw new Error("The letter could not be downloaded.");
         const payload = new Uint8Array(await response.arrayBuffer());
         const html = await crypto.subtle.decrypt(
