@@ -28,10 +28,10 @@
     <p id="status" role="status">Opening the letter…</p>
   </main>
   <script>
-    const status = document.querySelector("#status");
-    const encodedKey = location.hash.slice(1);
+    (async () => {
+      const status = document.querySelector("#status");
+      const encodedKey = location.hash.slice(1);
 
-    async function openLetter() {
       if (!/^[A-Za-z0-9_-]{43}$/.test(encodedKey)) {
         status.textContent = "Open the full gift link to read the letter.";
         return;
@@ -54,9 +54,7 @@
       } catch {
         status.textContent = "I couldn’t open the letter. Check that you have the full gift link and try again.";
       }
-    }
-
-    openLetter();
+    })();
   </script>
 </body>
 </html>
