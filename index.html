@@ -6,7 +6,24 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#37171e">
-  <title>A letter</title>
+  <title>For my little one 💌</title>
+  <meta name="description" content="A birthday letter, sealed with love. Yours, Koko.">
+  <link rel="canonical" href="https://hbd.littleone.kaungminkhant.dev/gift/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hbd.littleone.kaungminkhant.dev/gift/">
+  <meta property="og:title" content="For my little one 💌">
+  <meta property="og:description" content="A birthday letter, sealed with love. Yours, Koko.">
+  <meta property="og:image" content="https://hbd.littleone.kaungminkhant.dev/letter-cover.jpg">
+  <meta property="og:image:secure_url" content="https://hbd.littleone.kaungminkhant.dev/letter-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An ivory envelope with a burgundy wax seal and a little bird postage stamp.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="For my little one 💌">
+  <meta name="twitter:description" content="A birthday letter, sealed with love. Yours, Koko.">
+  <meta name="twitter:image" content="https://hbd.littleone.kaungminkhant.dev/letter-cover.jpg">
+  <meta name="twitter:image:alt" content="An ivory envelope with a burgundy wax seal and a little bird postage stamp.">
   <style>
     body {
       display: grid;
@@ -42,7 +59,7 @@
           "raw", Uint8Array.from(raw, character => character.charCodeAt(0)),
           "AES-GCM", false, ["decrypt"]
         );
-        const response = await fetch("./letter.enc", { referrerPolicy: "no-referrer" });
+        const response = await fetch("/letter.enc?edition=cover", { referrerPolicy: "no-referrer" });
         if (!response.ok) throw new Error("The letter could not be downloaded.");
         const payload = new Uint8Array(await response.arrayBuffer());
         const html = await crypto.subtle.decrypt(
