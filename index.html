@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#37171e">
+  <title>A letter</title>
+  <style>
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 35%, #66323c, #37171e 65%, #2b1118);
+      color: #faf0e0;
+      font: 1.15rem/1.5 Georgia, serif;
+    }
+    main { max-width: 25rem; margin: 1rem; padding: 1.35rem 1.65rem; text-align: center; }
+    .mark { color: #dfbc89; font-size: 1.45rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">◇</div>
+    <p id="status" role="status">Opening the letter…</p>
+  </main>
+  <script>
+    const status = document.querySelector("#status");
+    const encodedKey = location.hash.slice(1);
+
+    async function openLetter() {
+      if (!/^[A-Za-z0-9_-]{43}$/.test(encodedKey)) {
+        status.textContent = "Open the full gift link to read the letter.";
+        return;
+      }
+      try {
+        const raw = atob(encodedKey.replace(/-/g, "+").replace(/_/g, "/") + "=");
+        const key = await crypto.subtle.importKey(
+          "raw", Uint8Array.from(raw, character => character.charCodeAt(0)),
+          "AES-GCM", false, ["decrypt"]
+        );
+        const response = await fetch("./letter.enc", { referrerPolicy: "no-referrer" });
+        if (!response.ok) throw new Error("The letter could not be downloaded.");
+        const payload = new Uint8Array(await response.arrayBuffer());
+        const html = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: payload.subarray(0, 12) }, key, payload.subarray(12)
+        );
+        document.open();
+        document.write(new TextDecoder().decode(html));
+        document.close();
+      } catch {
+        status.textContent = "I couldn’t open the letter. Check that you have the full gift link and try again.";
+      }
+    }
+
+    openLetter();
+  </script>
+</body>
+</html>
